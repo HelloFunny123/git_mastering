@@ -81,3 +81,21 @@ imagine doing so with many files -> wasting time -> Git allows you to commit all
 Create another file test.js to see it in action.
 
 Run: git add ./ (![alt text](image-5.png))
+
+
+Using git log to print the git history (commit ID, author, time, git commit message)
+
+
+HEAD is a pointer to the latest commit
+Run: git checkout <older commit ID hash>
+This is your result: ![alt text](image-6.png) 
+The HEAD pointer will move from the latest one the the older git commit version
+Why we have to do: git checkout <commit_id> ???
+    Used to go back to an old version of your project
+    Lets you view or test code at that time
+    Does NOT delete current work
+What happens when you run it:
+    Your files change to that old snapshot
+    You enter detached HEAD state (not on any branch)
+
+
