@@ -1,0 +1,83 @@
+Git = Distributed Version Control System.
+      Save versions of your code (time machine of your project).
+      Go back to previous versions.
+      Work safely without losing anything.
+      
+      1. Track Changes = every time you save (commit), Git records what changed, when, who made the change.
+      2. Lets you back in time = if you break your code, you can restore an older version easily.
+      3. Support branching = you can create seperate versions of your code. Ex: main -> stable version; feature-login -> new feature.
+      4. Helps collaboration = multiple people can work on the same project and/or merge their code together.
+
+
+Install git for MacOS using this website link: https://git-scm.com/install/mac
+    step 1: using Xcode Command Line Tools: xcode-select --install
+    step 2: git --version
+
+
+Set your identity for Git, every commit will be tagged with Your name, Your email. 
+--global = applies to all project on your machine, saved in ~/.Github.
+
+    git config --global user.name 'Huynh Duc Phat'
+    git config --global user.email 'huynhducphat11@gmail.com'
+    git config --global --list
+        output:
+            user.name=Huynh Duc Phat
+            user.email=huynhducphat11@gmail.com
+
+
+Repository = Repo = A project folder that Git is tracking
+                    your project + all its history (changes, versions, commits).
+
+    git init
+    ![alt text](image.png)
+
+    check your intial branch's name using the command: git branch --show-current
+
+    if the intital branch's name is "master" which is different from "main", "trunk", "development"
+    you can set the intial branch by using this command: git config --global init.defaultBranch <name>
+    the create the new folder, can be Github-learning instead of the current one which is Github,
+    open the command and type: git init, the result should be "main".
+
+
+
+Branch = Copy of your project where you can work independently.
+         Let you build new features, fix bugs, experiment (without breaking the main project).
+         Ex: main -> stable version; login-feature -> you build login here.
+         => branch starts from main, then grows separately.
+
+    create the repo with the initial branch "main" (illustration): ![alt text](image-1.png)
+    create many more branches from the initial branch "main" (illustration): ![alt text](image-2.png)
+
+
+Add a new file (js file) to Git: ![alt text](image-3.png) 
+    (it will automatically ask you whether you want to add it to Git)
+    (cancel to explain everything later)
+Add a new file (readme.md) to Git.
+
+
+Run: git status 
+    it will show that you are on the main branch
+    No commits yet
+
+Run: git add readme.md (![alt text](image-4.png))
+
+After you have added a file readme.md to Git, it's time to commit
+But what is commit?
+    A commit = a snapshot of your project at a specific time
+    It saves changes you’ve staged (git add)
+    Each commit has:'
+        + ID (hash)
+        + message (what you changed)
+        + author + time
+    Think of it like a save point in a game
+    Basic flow: Modify files → git add → git commit
+
+Run: git commit -m 'Add readme.md file' (m stands for message)
+
+Run: git status -> you will see that only hello.js is not tracked by Git
+so you have to do the same steps again
+imagine doing so with many files -> wasting time -> Git allows you to commit all the files you have just added or modified that Git is not tracking yet.
+
+Create another file test.js to see it in action.
+
+Run: git add ./ (![alt text](image-5.png))
