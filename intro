@@ -99,3 +99,50 @@ What happens when you run it:
     You enter detached HEAD state (not on any branch)
 
 
+git checkout <commit_id> : go back to the previous commit (detached HEAD)
+git checkout main : go back to the main branch
+
+
+git checkout -f main : discard all the local changes that have not been commited yet
+                       and back to the main branch immediately
+
+
+
+What is the difference btw Git and Github ???
+Git is a tool for you to track changes.
+Github is a cloud platform helps you to store your repository online and collaborate with the other developers
+To push your local project to Github, you need to link you repository to the remote, but what's is remote. 
+2 types of repository:
+    + local repository is the version of project that exists on your machine (laptop, PC) when you command git init, and folder changes that you made are private until you push it into the remote repository.
+    + remote repository is the version of the project stores on the server like github, gitlab or bid bucket. ![alt text](image-7.png), it used to share code btw collaborater and keeps project in Sync across different user computers.
+
+
+Go to the Git, add repository (git_mastering), public, untick readme.md
+you can see the remote repository url, now you gonna link you local repository to the remote repository
+Run: git remote add origin https://github.com/HelloFunny123/git_mastering.git
+Run: git push -u origin main
+    git push: upload your code to the remote
+    origin: is the remote name (usually the repo in GitHub)
+    main: branch you want to push into
+Now go back to the github page, reload and then you can see all your source codes there
+     
+
+You can create a branch
+Method 1: git branch branch-name (branch-name is just a dummy name)
+          git checkout branch-name
+          git checkout main
+-> Create a branch from whenever you are right now.
+
+Method 2: git checkout -b feature-name (feature-name is just a dummy name) (immediately jump to a feature-branch)
+Illustration
+![alt text](image-8.png)
+-> Creates a new branch AND switches to it immediately
+
+When you create a new branch, it will always based on the branch you are currently on ![alt text](image-9.png)
+
+
+Method 3: git branch new-branch-name source-branch 
+-> Creates a new branch from a specific branch (not necessarily current) (do not switch to it)
+
+The difference btw branch and commit
+![alt text](image-10.png)
